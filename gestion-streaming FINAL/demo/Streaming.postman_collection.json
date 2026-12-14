@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "Gestión de Streaming — Demostración",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar catálogo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/contenidos",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar Ruta Andina",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/contenidos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo\": \"S02\",\n  \"titulo\": \"Ruta Andina\",\n  \"tipo\": \"Serie\",\n  \"disponible\": false\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Buscar título",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/contenidos/busqueda?titulo=andina",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cambiar disponibilidad",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/contenidos/S02/disponibilidad",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"disponible\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtrar disponibles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/contenidos/disponibles",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crear perfil",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/perfiles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"camilo\",\n  \"nombre\": \"Camilo\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () { pm.response.to.have.status(201); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guardar en lista",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/perfiles/camilo/lista/S02",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar lista",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/perfiles/camilo/lista",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Respuesta JSON\", function () { pm.response.json(); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
